@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 115" width="900" height="115" role="img" aria-label="放学后的侍奉部页脚">
+  <defs>
+    <linearGradient id="waveBack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#F4C15D" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0.22" />
+    </linearGradient>
+    <linearGradient id="waveFront" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#13223b" />
+      <stop offset="50%" stop-color="#172540" />
+      <stop offset="100%" stop-color="#1e243b" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="115" rx="14" fill="#0b1220" />
+  <path d="M0,45 Q225,10 450,42 T900,34 L900,115 L0,115 Z" fill="url(#waveBack)" />
+  <path d="M0,58 Q240,86 460,54 T900,62 L900,115 L0,115 Z" fill="url(#waveFront)" />
+
+  <text x="450" y="64" text-anchor="middle" fill="#e2e8f0" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="500" letter-spacing="0.6">“只要不放弃思考，放学后的侍奉部永远为你留着一杯热茶与一罐 MAX COFFEE。”</text>
+  <text x="450" y="92" text-anchor="middle" fill="#68B5E8" font-family="'Cascadia Code','Consolas','Segoe UI',sans-serif" font-size="11.5" letter-spacing="1.2">Thanks for visiting · HuiDuw · 家里蹲大学</text>
+</svg>

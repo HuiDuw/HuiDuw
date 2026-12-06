@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 205" width="900" height="205" role="img" aria-label="侍奉部活动档案与名台词">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#172136" />
+    </linearGradient>
+    <linearGradient id="triBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#68B5E8" />
+      <stop offset="50%" stop-color="#F4C15D" />
+      <stop offset="100%" stop-color="#FF9A9E" />
+    </linearGradient>
+  </defs>
+
+  <!-- 外层背景容器 -->
+  <rect x="1.5" y="1.5" width="897" height="202" rx="14" fill="url(#cardBg)" stroke="#334155" stroke-width="1.4" />
+
+  <!-- 左栏：极客终端档案窗口 -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="490" height="173" rx="10" fill="#090f1d" stroke="#1e293b" stroke-width="1.2" />
+    <!-- 终端顶部标题栏 -->
+    <rect x="0" y="0" width="490" height="28" rx="10" fill="#111a2e" />
+    <rect x="0" y="18" width="490" height="10" fill="#111a2e" />
+    <circle cx="16" cy="14" r="4.5" fill="#FF9A9E" />
+    <circle cx="32" cy="14" r="4.5" fill="#F4C15D" />
+    <circle cx="48" cy="14" r="4.5" fill="#68B5E8" />
+    <text x="66" y="18" fill="#94a3b8" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-size="11">hachiman@sobu-high:~/service-club</text>
+
+    <!-- JSON 档案内容 -->
+    <g font-family="'Cascadia Code','Consolas','Microsoft YaHei',monospace" font-size="12">
+      <text x="16" y="48" fill="#64748b">{</text>
+      <text x="28" y="67"><tspan fill="#68B5E8">"user"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#F4C15D">"HuiDuw"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="86"><tspan fill="#68B5E8">"school"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#a5f3fc">"家里蹲大学 (Home-Guard Univ.)"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="105"><tspan fill="#68B5E8">"club"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#FF9A9E">"侍奉部 · 旁观系乐子人"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="124"><tspan fill="#68B5E8">"fuel"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#F4C15D">"MAX COFFEE (糖分 100%)"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="143"><tspan fill="#68B5E8">"quest"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#e2e8f0">"在 Bug 与现实之间寻找「真物」"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="162"><tspan fill="#68B5E8">"focus"</tspan><tspan fill="#94a3b8">: [</tspan><tspan fill="#86efac">"Windows 桌面增强"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#86efac">"多模态 LLM"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#86efac">"全栈"</tspan><tspan fill="#94a3b8">]</tspan></text>
+    </g>
+  </g>
+
+  <!-- 右栏：轻小说名台词卡片 -->
+  <g transform="translate(524, 16)">
+    <rect x="0" y="0" width="358" height="173" rx="10" fill="#131d33" stroke="#28354f" stroke-width="1.2" />
+    <!-- 雪乃蓝 + 咖啡金 + 团子粉三色代表竖条 -->
+    <rect x="18" y="22" width="4" height="128" rx="2" fill="url(#triBar)" />
+
+    <text x="34" y="34" fill="#68B5E8" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" letter-spacing="1">NOVEL NOTE · 青春哲学</text>
+
+    <text x="34" y="68" fill="#f8fafc" font-family="'Yu Gothic','Hiragino Kaku Gothic ProN','Microsoft YaHei',sans-serif" font-size="16.5" font-weight="700">「 僕は、本物が欲しい。 」</text>
+    <text x="34" y="92" fill="#F4C15D" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="14" font-weight="600">「 我想要真物。」</text>
+
+    <text x="34" y="120" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="12">比起华而不实的装饰，</text>
+    <text x="34" y="139" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="12">更偏爱能真正解决痛点的工具与代码。</text>
+
+    <!-- 右下角角色主题标签 -->
+    <g transform="translate(178, 148)">
+      <rect x="0" y="0" width="164" height="18" rx="9" fill="#0f172a" stroke="#FF9A9E" stroke-opacity="0.45" stroke-width="0.9" />
+      <text x="82" y="12.5" text-anchor="middle" fill="#FF9A9E" font-family="'Cascadia Code','Consolas',monospace" font-size="10">// 俺ガイル · Oregairu Theme</text>
+    </g>
+  </g>
+</svg>

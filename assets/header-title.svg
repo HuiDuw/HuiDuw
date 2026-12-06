@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 175" width="900" height="175" role="img" aria-label="HuiDuw · 侍奉部午后">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1526" />
+      <stop offset="52%" stop-color="#162238" />
+      <stop offset="100%" stop-color="#1e2438" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#F4C15D" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#68B5E8" />
+      <stop offset="55%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#F4C15D" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#68B5E8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#FF9A9E" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0" />
+    </radialGradient>
+    <style>
+      @keyframes floatA {
+        0% { transform: translate(0px, -12px) rotate(0deg); opacity: 0; }
+        15% { opacity: 0.72; }
+        85% { opacity: 0.55; }
+        100% { transform: translate(-26px, 165px) rotate(140deg); opacity: 0; }
+      }
+      @keyframes floatB {
+        0% { transform: translate(0px, -18px) rotate(25deg); opacity: 0; }
+        20% { opacity: 0.65; }
+        85% { opacity: 0.45; }
+        100% { transform: translate(22px, 175px) rotate(-120deg); opacity: 0; }
+      }
+      @keyframes quoteFade {
+        0%, 100% { opacity: 0.86; }
+        50% { opacity: 1; }
+      }
+      .petal-a { animation: floatA 9.5s linear infinite; }
+      .petal-b { animation: floatB 11.5s linear infinite; }
+      .quote-text { animation: quoteFade 5s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- 背景主体 -->
+  <rect x="1.5" y="1.5" width="897" height="172" rx="14" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
+  <rect x="2" y="2" width="896" height="171" rx="14" fill="url(#glowLeft)" />
+  <rect x="2" y="2" width="896" height="171" rx="14" fill="url(#glowRight)" />
+
+  <!-- 极简网格光影点缀 -->
+  <g opacity="0.12" stroke="#94a3b8" stroke-width="0.6">
+    <line x1="24" y1="42" x2="876" y2="42" stroke-dasharray="3 6" />
+    <line x1="24" y1="133" x2="876" y2="133" stroke-dasharray="3 6" />
+  </g>
+
+  <!-- 飘落樱花矢量花瓣 -->
+  <g fill="#FF9A9E">
+    <path class="petal-a" style="animation-delay:0s" d="M120,0 C125,4 126,10 120,14 C114,10 115,4 120,0 Z" />
+    <path class="petal-b" style="animation-delay:-3.2s" d="M265,0 C270,3 271,9 266,13 C261,9 261,3 265,0 Z" />
+    <path class="petal-a" style="animation-delay:-5.8s" d="M415,0 C419,4 420,9 415,12 C410,9 411,4 415,0 Z" />
+    <path class="petal-b" style="animation-delay:-1.7s" d="M585,0 C590,4 591,10 585,14 C579,10 580,4 585,0 Z" />
+    <path class="petal-a" style="animation-delay:-7.1s" d="M710,0 C715,3 716,9 711,13 C706,9 706,3 710,0 Z" />
+    <path class="petal-b" style="animation-delay:-4.5s" d="M810,0 C815,4 816,10 810,14 C804,10 805,4 810,0 Z" />
+    <path class="petal-a" style="animation-delay:-2.1s" d="M190,0 C194,3 195,8 190,11 C185,8 186,3 190,0 Z" />
+    <path class="petal-b" style="animation-delay:-8.4s" d="M645,0 C649,3 650,8 645,11 C640,8 641,3 645,0 Z" />
+  </g>
+
+  <!-- 左上角标签胶囊 -->
+  <g transform="translate(26, 16)">
+    <rect x="0" y="0" width="234" height="22" rx="11" fill="#1e293b" fill-opacity="0.88" stroke="#68B5E8" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="14" cy="11" r="3.5" fill="#68B5E8" />
+    <text x="26" y="14.5" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">SERVICE CLUB · 特別棟 4F 奉仕部</text>
+  </g>
+
+  <!-- 右上角装饰图标：黑猫剪影（潘先生）与咖啡罐 -->
+  <g transform="translate(792, 16)" opacity="0.85">
+    <!-- 咖啡罐 -->
+    <g transform="translate(0, 2)">
+      <rect x="0" y="3" width="18" height="26" rx="3" fill="#F4C15D" stroke="#fff7ed" stroke-opacity="0.4" stroke-width="1" />
+      <rect x="0" y="11" width="18" height="8" fill="#5c3a21" fill-opacity="0.85" />
+      <rect x="2" y="1" width="14" height="3" rx="1" fill="#e2e8f0" />
+    </g>
+    <!-- 极简黑猫剪影 -->
+    <g transform="translate(34, 0)">
+      <path d="M10,12 L13,4 L18,9 C21,8.5 24,8.5 27,9 L32,4 L35,12 C37,15 37,20 35,23 C33,27 29,29 22.5,29 C16,29 12,27 10,23 C8,20 8,15 10,12 Z" fill="#0b1120" stroke="#68B5E8" stroke-opacity="0.65" stroke-width="1.2" />
+      <circle cx="17.5" cy="17.5" r="1.8" fill="#F4C15D" />
+      <circle cx="27.5" cy="17.5" r="1.8" fill="#F4C15D" />
+      <path d="M21,21 Q22.5,23 24,21" fill="none" stroke="#FF9A9E" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- 中央主标题与副标题 -->
+  <text x="450" y="84" text-anchor="middle" fill="url(#titleGrad)" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="42" font-weight="800" letter-spacing="2.5">HuiDuw</text>
+  <text x="450" y="109" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="500" letter-spacing="1.2">家里蹲大学 · 侍奉部在编乐子人 · Full-Stack &amp; MLLM Explorer</text>
+
+  <!-- 底部双语春物金句 -->
+  <g class="quote-text">
+    <text x="450" y="138" text-anchor="middle" fill="#cbd5e1" font-family="'Yu Gothic','Hiragino Kaku Gothic ProN','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.6">「 青春なんて嘘っぱちだ —— だからせめて、コードだけは本物を書こう。 」</text>
+    <text x="450" y="157" text-anchor="middle" fill="#68B5E8" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.8">如果青春是一场谎言，那至少代码要写出「真物」。</text>
+  </g>
+</svg>
