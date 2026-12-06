@@ -1,105 +1,162 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 175" width="900" height="175" role="img" aria-label="HuiDuw · 侍奉部午后">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" width="900" height="180" role="img" aria-label="HuiDuw · 侍奉部午后动效横幅">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1526" />
-      <stop offset="52%" stop-color="#162238" />
-      <stop offset="100%" stop-color="#1e2438" />
+      <stop offset="0%" stop-color="#0b1324" />
+      <stop offset="52%" stop-color="#14213a" />
+      <stop offset="100%" stop-color="#1d2238" />
     </linearGradient>
     <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.85" />
-      <stop offset="50%" stop-color="#F4C15D" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0.85" />
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#F4C15D" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0.9" />
     </linearGradient>
     <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#68B5E8" />
-      <stop offset="55%" stop-color="#E2E8F0" />
+      <stop offset="52%" stop-color="#F1F5F9" />
       <stop offset="100%" stop-color="#F4C15D" />
     </linearGradient>
-    <radialGradient id="glowLeft" cx="18%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.18" />
+    <linearGradient id="meteorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="70%" stop-color="#BAE6FD" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.95" />
+    </linearGradient>
+    <radialGradient id="auraBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.28" />
       <stop offset="100%" stop-color="#68B5E8" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glowRight" cx="85%" cy="78%" r="48%">
-      <stop offset="0%" stop-color="#FF9A9E" stop-opacity="0.16" />
+    <radialGradient id="auraPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9A9E" stop-opacity="0.24" />
       <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0" />
     </radialGradient>
+    <radialGradient id="auraGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F4C15D" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#F4C15D" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="headerClip">
+      <rect x="2" y="2" width="896" height="176" rx="14" />
+    </clipPath>
     <style>
+      @keyframes auraDriftA {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(45px, 18px) scale(1.14); }
+      }
+      @keyframes auraDriftB {
+        0%, 100% { transform: translate(0px, 0px) scale(1); }
+        50% { transform: translate(-42px, -16px) scale(1.12); }
+      }
+      @keyframes auraDriftC {
+        0%, 100% { transform: translate(0px, 0px) scale(0.95); opacity: 0.7; }
+        50% { transform: translate(18px, -12px) scale(1.15); opacity: 1; }
+      }
       @keyframes floatA {
-        0% { transform: translate(0px, -12px) rotate(0deg); opacity: 0; }
-        15% { opacity: 0.72; }
+        0% { transform: translate(0px, -16px) rotate(0deg); opacity: 0; }
+        15% { opacity: 0.78; }
         85% { opacity: 0.55; }
-        100% { transform: translate(-26px, 165px) rotate(140deg); opacity: 0; }
+        100% { transform: translate(-34px, 188px) rotate(165deg); opacity: 0; }
       }
       @keyframes floatB {
-        0% { transform: translate(0px, -18px) rotate(25deg); opacity: 0; }
-        20% { opacity: 0.65; }
-        85% { opacity: 0.45; }
-        100% { transform: translate(22px, 175px) rotate(-120deg); opacity: 0; }
+        0% { transform: translate(0px, -20px) rotate(20deg); opacity: 0; }
+        18% { opacity: 0.62; }
+        85% { opacity: 0.42; }
+        100% { transform: translate(28px, 192px) rotate(-135deg); opacity: 0; }
+      }
+      @keyframes meteorFly {
+        0%, 72% { transform: translate(0px, 0px); opacity: 0; }
+        76% { opacity: 0.95; }
+        88% { transform: translate(240px, 95px); opacity: 0; }
+        100% { transform: translate(240px, 95px); opacity: 0; }
+      }
+      @keyframes steamRise {
+        0% { transform: translateY(3px); opacity: 0; }
+        35% { opacity: 0.75; }
+        100% { transform: translateY(-10px); opacity: 0; }
+      }
+      @keyframes catBlink {
+        0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+        46%, 94% { transform: scaleY(0.12); }
       }
       @keyframes quoteFade {
-        0%, 100% { opacity: 0.86; }
+        0%, 100% { opacity: 0.88; }
         50% { opacity: 1; }
       }
-      .petal-a { animation: floatA 9.5s linear infinite; }
+      .aura-a { animation: auraDriftA 9s ease-in-out infinite; }
+      .aura-b { animation: auraDriftB 11s ease-in-out infinite; }
+      .aura-c { animation: auraDriftC 8s ease-in-out infinite; }
+      .petal-a { animation: floatA 9s linear infinite; }
       .petal-b { animation: floatB 11.5s linear infinite; }
-      .quote-text { animation: quoteFade 5s ease-in-out infinite; }
+      .meteor-1 { animation: meteorFly 7.5s ease-out infinite; }
+      .meteor-2 { animation: meteorFly 10.5s ease-out infinite 3.8s; }
+      .steam-1 { animation: steamRise 2.8s ease-in-out infinite; }
+      .steam-2 { animation: steamRise 2.8s ease-in-out infinite 1.2s; }
+      .cat-eye { transform-box: fill-box; transform-origin: center; animation: catBlink 5.5s ease-in-out infinite; }
+      .quote-text { animation: quoteFade 4.8s ease-in-out infinite; }
     </style>
   </defs>
 
-  <!-- 背景主体 -->
-  <rect x="1.5" y="1.5" width="897" height="172" rx="14" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
-  <rect x="2" y="2" width="896" height="171" rx="14" fill="url(#glowLeft)" />
-  <rect x="2" y="2" width="896" height="171" rx="14" fill="url(#glowRight)" />
+  <rect x="1.5" y="1.5" width="897" height="177" rx="14" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
 
-  <!-- 极简网格光影点缀 -->
-  <g opacity="0.12" stroke="#94a3b8" stroke-width="0.6">
-    <line x1="24" y1="42" x2="876" y2="42" stroke-dasharray="3 6" />
-    <line x1="24" y1="133" x2="876" y2="133" stroke-dasharray="3 6" />
+  <g clip-path="url(#headerClip)">
+    <ellipse class="aura-a" cx="170" cy="48" rx="220" ry="125" fill="url(#auraBlue)" />
+    <ellipse class="aura-b" cx="735" cy="138" rx="230" ry="130" fill="url(#auraPink)" />
+    <ellipse class="aura-c" cx="465" cy="92" rx="185" ry="95" fill="url(#auraGold)" />
+
+    <g opacity="0.12" stroke="#94a3b8" stroke-width="0.6">
+      <line x1="24" y1="44" x2="876" y2="44" stroke-dasharray="3 6" />
+      <line x1="24" y1="138" x2="876" y2="138" stroke-dasharray="3 6" />
+    </g>
+
+    <g class="meteor-1">
+      <line x1="210" y1="12" x2="295" y2="45" stroke="url(#meteorGrad)" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="295" cy="45" r="1.8" fill="#FFFFFF" />
+    </g>
+    <g class="meteor-2">
+      <line x1="510" y1="6" x2="585" y2="36" stroke="url(#meteorGrad)" stroke-width="1.4" stroke-linecap="round" />
+      <circle cx="585" cy="36" r="1.5" fill="#F4C15D" />
+    </g>
+
+    <g fill="#FF9A9E">
+      <path class="petal-a" style="animation-delay:0s" d="M85,0 C90,4 91,10 85,14 C79,10 80,4 85,0 Z" />
+      <path class="petal-b" style="animation-delay:-2.4s" d="M165,0 C169,3 170,8 165,11 C160,8 161,3 165,0 Z" />
+      <path class="petal-a" style="animation-delay:-5.1s" d="M250,0 C255,4 256,10 250,14 C244,10 245,4 250,0 Z" />
+      <path class="petal-b" style="animation-delay:-7.3s" d="M335,0 C339,3 340,8 335,12 C330,8 331,3 335,0 Z" />
+      <path class="petal-a" style="animation-delay:-1.5s" d="M420,0 C425,4 426,9 420,13 C414,9 415,4 420,0 Z" />
+      <path class="petal-b" style="animation-delay:-4.2s" d="M510,0 C514,3 515,8 510,11 C505,8 506,3 510,0 Z" />
+      <path class="petal-a" style="animation-delay:-6.8s" d="M605,0 C610,4 611,10 605,14 C599,10 600,4 605,0 Z" />
+      <path class="petal-b" style="animation-delay:-3.1s" d="M685,0 C689,3 690,8 685,12 C680,8 681,3 685,0 Z" />
+      <path class="petal-a" style="animation-delay:-8.0s" d="M760,0 C765,4 766,10 760,14 C754,10 755,4 760,0 Z" />
+      <path class="petal-b" style="animation-delay:-0.9s" d="M835,0 C839,3 840,8 835,11 C830,8 831,3 835,0 Z" />
+      <path class="petal-a" style="animation-delay:-3.9s" d="M128,0 C132,3 133,8 128,11 C123,8 124,3 128,0 Z" />
+      <path class="petal-b" style="animation-delay:-5.9s" d="M720,0 C724,3 725,8 720,11 C715,8 716,3 720,0 Z" />
+    </g>
   </g>
 
-  <!-- 飘落樱花矢量花瓣 -->
-  <g fill="#FF9A9E">
-    <path class="petal-a" style="animation-delay:0s" d="M120,0 C125,4 126,10 120,14 C114,10 115,4 120,0 Z" />
-    <path class="petal-b" style="animation-delay:-3.2s" d="M265,0 C270,3 271,9 266,13 C261,9 261,3 265,0 Z" />
-    <path class="petal-a" style="animation-delay:-5.8s" d="M415,0 C419,4 420,9 415,12 C410,9 411,4 415,0 Z" />
-    <path class="petal-b" style="animation-delay:-1.7s" d="M585,0 C590,4 591,10 585,14 C579,10 580,4 585,0 Z" />
-    <path class="petal-a" style="animation-delay:-7.1s" d="M710,0 C715,3 716,9 711,13 C706,9 706,3 710,0 Z" />
-    <path class="petal-b" style="animation-delay:-4.5s" d="M810,0 C815,4 816,10 810,14 C804,10 805,4 810,0 Z" />
-    <path class="petal-a" style="animation-delay:-2.1s" d="M190,0 C194,3 195,8 190,11 C185,8 186,3 190,0 Z" />
-    <path class="petal-b" style="animation-delay:-8.4s" d="M645,0 C649,3 650,8 645,11 C640,8 641,3 645,0 Z" />
-  </g>
-
-  <!-- 左上角标签胶囊 -->
   <g transform="translate(26, 16)">
-    <rect x="0" y="0" width="234" height="22" rx="11" fill="#1e293b" fill-opacity="0.88" stroke="#68B5E8" stroke-opacity="0.45" stroke-width="1" />
+    <rect x="0" y="0" width="234" height="22" rx="11" fill="#1e293b" fill-opacity="0.88" stroke="#68B5E8" stroke-opacity="0.5" stroke-width="1" />
     <circle cx="14" cy="11" r="3.5" fill="#68B5E8" />
     <text x="26" y="14.5" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">SERVICE CLUB · 特別棟 4F 奉仕部</text>
   </g>
 
-  <!-- 右上角装饰图标：黑猫剪影（潘先生）与咖啡罐 -->
-  <g transform="translate(792, 16)" opacity="0.85">
-    <!-- 咖啡罐 -->
-    <g transform="translate(0, 2)">
-      <rect x="0" y="3" width="18" height="26" rx="3" fill="#F4C15D" stroke="#fff7ed" stroke-opacity="0.4" stroke-width="1" />
-      <rect x="0" y="11" width="18" height="8" fill="#5c3a21" fill-opacity="0.85" />
+  <g transform="translate(790, 16)" opacity="0.92">
+    <g transform="translate(0, 4)">
+      <path class="steam-1" d="M5,-1 Q3,-5 6,-9" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round" />
+      <path class="steam-2" d="M12,-1 Q14,-6 11,-10" fill="none" stroke="#F4C15D" stroke-width="1.2" stroke-linecap="round" />
+      <rect x="0" y="3" width="18" height="26" rx="3" fill="#F4C15D" stroke="#fff7ed" stroke-opacity="0.45" stroke-width="1" />
+      <rect x="0" y="11" width="18" height="8" fill="#5c3a21" fill-opacity="0.88" />
       <rect x="2" y="1" width="14" height="3" rx="1" fill="#e2e8f0" />
     </g>
-    <!-- 极简黑猫剪影 -->
-    <g transform="translate(34, 0)">
-      <path d="M10,12 L13,4 L18,9 C21,8.5 24,8.5 27,9 L32,4 L35,12 C37,15 37,20 35,23 C33,27 29,29 22.5,29 C16,29 12,27 10,23 C8,20 8,15 10,12 Z" fill="#0b1120" stroke="#68B5E8" stroke-opacity="0.65" stroke-width="1.2" />
-      <circle cx="17.5" cy="17.5" r="1.8" fill="#F4C15D" />
-      <circle cx="27.5" cy="17.5" r="1.8" fill="#F4C15D" />
+    <g transform="translate(34, 1)">
+      <path d="M10,12 L13,4 L18,9 C21,8.5 24,8.5 27,9 L32,4 L35,12 C37,15 37,20 35,23 C33,27 29,29 22.5,29 C16,29 12,27 10,23 C8,20 8,15 10,12 Z" fill="#0b1120" stroke="#68B5E8" stroke-opacity="0.7" stroke-width="1.2" />
+      <circle class="cat-eye" cx="17.5" cy="17.5" r="2" fill="#F4C15D" />
+      <circle class="cat-eye" cx="27.5" cy="17.5" r="2" fill="#F4C15D" />
       <path d="M21,21 Q22.5,23 24,21" fill="none" stroke="#FF9A9E" stroke-width="1.2" stroke-linecap="round" />
     </g>
   </g>
 
-  <!-- 中央主标题与副标题 -->
-  <text x="450" y="84" text-anchor="middle" fill="url(#titleGrad)" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="42" font-weight="800" letter-spacing="2.5">HuiDuw</text>
-  <text x="450" y="109" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="500" letter-spacing="1.2">家里蹲大学 · 侍奉部在编乐子人 · Full-Stack &amp; MLLM Explorer</text>
+  <text x="450" y="86" text-anchor="middle" fill="url(#titleGrad)" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="42" font-weight="800" letter-spacing="2.5">HuiDuw</text>
+  <text x="450" y="112" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="500" letter-spacing="1.2">家里蹲大学 · 侍奉部在编乐子人 · Full-Stack &amp; MLLM Explorer</text>
 
-  <!-- 底部双语春物金句 -->
   <g class="quote-text">
-    <text x="450" y="138" text-anchor="middle" fill="#cbd5e1" font-family="'Yu Gothic','Hiragino Kaku Gothic ProN','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.6">「 青春なんて嘘っぱちだ —— だからせめて、コードだけは本物を書こう。 」</text>
-    <text x="450" y="157" text-anchor="middle" fill="#68B5E8" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.8">如果青春是一场谎言，那至少代码要写出「真物」。</text>
+    <text x="450" y="142" text-anchor="middle" fill="#cbd5e1" font-family="'Yu Gothic','Hiragino Kaku Gothic ProN','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="0.6">「 青春なんて嘘っぱちだ —— だからせめて、コードだけは本物を書こう。 」</text>
+    <text x="450" y="162" text-anchor="middle" fill="#68B5E8" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.8">如果青春是一场谎言，那至少代码要写出「真物」。</text>
   </g>
 </svg>

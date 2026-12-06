@@ -1,60 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 205" width="900" height="205" role="img" aria-label="侍奉部活动档案与名台词">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="侍奉部活动档案与动态光影名台词">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#172136" />
+      <stop offset="0%" stop-color="#0b1324" />
+      <stop offset="55%" stop-color="#111d34" />
+      <stop offset="100%" stop-color="#192138" />
+    </linearGradient>
+    <linearGradient id="borderGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#334155" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="sunRay" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4C15D" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="#68B5E8" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="triBar" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#68B5E8" />
       <stop offset="50%" stop-color="#F4C15D" />
       <stop offset="100%" stop-color="#FF9A9E" />
     </linearGradient>
+    <linearGradient id="scanLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#68B5E8" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="spotBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#68B5E8" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#68B5E8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="spotPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9A9E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FF9A9E" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="quoteClip">
+      <rect x="2" y="2" width="896" height="216" rx="14" />
+    </clipPath>
+    <clipPath id="termClip">
+      <rect x="0" y="0" width="494" height="186" rx="10" />
+    </clipPath>
+    <clipPath id="noteClip">
+      <rect x="0" y="0" width="356" height="186" rx="10" />
+    </clipPath>
+    <style>
+      @keyframes rayPulse {
+        0%, 100% { opacity: 0.55; transform: translateX(0px); }
+        50% { opacity: 0.95; transform: translateX(18px); }
+      }
+      @keyframes dustFloat {
+        0% { transform: translate(0px, 14px); opacity: 0; }
+        25% { opacity: 0.85; }
+        75% { opacity: 0.7; }
+        100% { transform: translate(16px, -48px); opacity: 0; }
+      }
+      @keyframes cursorBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes scanMove {
+        0% { transform: translateX(-260px); }
+        100% { transform: translateX(520px); }
+      }
+      @keyframes petalSoft {
+        0% { transform: translate(0px, -12px) rotate(0deg); opacity: 0; }
+        20% { opacity: 0.7; }
+        85% { opacity: 0.45; }
+        100% { transform: translate(-22px, 195px) rotate(135deg); opacity: 0; }
+      }
+      @keyframes starTwinkle {
+        0%, 100% { opacity: 0.35; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.15); }
+      }
+      @keyframes barBreath {
+        0%, 100% { opacity: 0.82; }
+        50% { opacity: 1; }
+      }
+      .sun-ray { animation: rayPulse 7.5s ease-in-out infinite; }
+      .dust { animation: dustFloat 6.5s ease-in-out infinite; }
+      .cursor { animation: cursorBlink 1.1s steps(1, end) infinite; }
+      .scan-line { animation: scanMove 4.6s linear infinite; }
+      .petal-note { animation: petalSoft 8.5s linear infinite; }
+      .star-twinkle { transform-box: fill-box; transform-origin: center; animation: starTwinkle 3.4s ease-in-out infinite; }
+      .tri-bar { animation: barBreath 4s ease-in-out infinite; }
+    </style>
   </defs>
 
-  <!-- 外层背景容器 -->
-  <rect x="1.5" y="1.5" width="897" height="202" rx="14" fill="url(#cardBg)" stroke="#334155" stroke-width="1.4" />
+  <rect x="1.5" y="1.5" width="897" height="217" rx="14" fill="url(#cardBg)" stroke="url(#borderGlow)" stroke-width="1.5" />
 
-  <!-- 左栏：极客终端档案窗口 -->
-  <g transform="translate(18, 16)">
-    <rect x="0" y="0" width="490" height="173" rx="10" fill="#090f1d" stroke="#1e293b" stroke-width="1.2" />
-    <!-- 终端顶部标题栏 -->
-    <rect x="0" y="0" width="490" height="28" rx="10" fill="#111a2e" />
-    <rect x="0" y="18" width="490" height="10" fill="#111a2e" />
-    <circle cx="16" cy="14" r="4.5" fill="#FF9A9E" />
-    <circle cx="32" cy="14" r="4.5" fill="#F4C15D" />
-    <circle cx="48" cy="14" r="4.5" fill="#68B5E8" />
-    <text x="66" y="18" fill="#94a3b8" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-size="11">hachiman@sobu-high:~/service-club</text>
+  <g clip-path="url(#quoteClip)">
+    <circle cx="150" cy="40" r="190" fill="url(#spotBlue)" />
+    <circle cx="770" cy="180" r="200" fill="url(#spotPink)" />
+    <polygon class="sun-ray" points="390,0 560,0 740,220 530,220" fill="url(#sunRay)" />
+    <polygon class="sun-ray" style="animation-delay:-3.5s" points="600,0 710,0 870,220 755,220" fill="url(#sunRay)" />
 
-    <!-- JSON 档案内容 -->
+    <circle class="dust" style="animation-delay:0s" cx="95" cy="185" r="1.6" fill="#68B5E8" />
+    <circle class="dust" style="animation-delay:-1.2s" cx="220" cy="195" r="2.0" fill="#F4C15D" />
+    <circle class="dust" style="animation-delay:-2.5s" cx="350" cy="178" r="1.5" fill="#FF9A9E" />
+    <circle class="dust" style="animation-delay:-3.8s" cx="495" cy="190" r="1.8" fill="#F4C15D" />
+    <circle class="dust" style="animation-delay:-0.7s" cx="615" cy="175" r="1.6" fill="#68B5E8" />
+    <circle class="dust" style="animation-delay:-4.4s" cx="730" cy="192" r="2.1" fill="#FF9A9E" />
+    <circle class="dust" style="animation-delay:-2.0s" cx="845" cy="168" r="1.5" fill="#F4C15D" />
+    <circle class="dust" style="animation-delay:-5.3s" cx="555" cy="120" r="1.4" fill="#e2e8f0" />
+  </g>
+
+  <g transform="translate(18, 17)">
+    <rect x="0" y="0" width="494" height="186" rx="10" fill="#080e1c" fill-opacity="0.92" stroke="#1e293b" stroke-width="1.2" />
+    <g clip-path="url(#termClip)">
+      <rect x="0" y="0" width="494" height="29" fill="#111b30" />
+      <rect class="scan-line" x="0" y="28" width="180" height="1.4" fill="url(#scanLineGrad)" />
+    </g>
+    <circle cx="16" cy="14.5" r="4.5" fill="#FF9A9E" />
+    <circle cx="32" cy="14.5" r="4.5" fill="#F4C15D" />
+    <circle cx="48" cy="14.5" r="4.5" fill="#68B5E8" />
+    <text x="66" y="18.5" fill="#94a3b8" font-family="'Cascadia Code','Consolas','Courier New',monospace" font-size="11">hachiman@sobu-high:~/service-club</text>
+
     <g font-family="'Cascadia Code','Consolas','Microsoft YaHei',monospace" font-size="12">
-      <text x="16" y="48" fill="#64748b">{</text>
-      <text x="28" y="67"><tspan fill="#68B5E8">"user"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#F4C15D">"HuiDuw"</tspan><tspan fill="#64748b">,</tspan></text>
-      <text x="28" y="86"><tspan fill="#68B5E8">"school"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#a5f3fc">"家里蹲大学 (Home-Guard Univ.)"</tspan><tspan fill="#64748b">,</tspan></text>
-      <text x="28" y="105"><tspan fill="#68B5E8">"club"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#FF9A9E">"侍奉部 · 旁观系乐子人"</tspan><tspan fill="#64748b">,</tspan></text>
-      <text x="28" y="124"><tspan fill="#68B5E8">"fuel"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#F4C15D">"MAX COFFEE (糖分 100%)"</tspan><tspan fill="#64748b">,</tspan></text>
-      <text x="28" y="143"><tspan fill="#68B5E8">"quest"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#e2e8f0">"在 Bug 与现实之间寻找「真物」"</tspan><tspan fill="#64748b">,</tspan></text>
-      <text x="28" y="162"><tspan fill="#68B5E8">"focus"</tspan><tspan fill="#94a3b8">: [</tspan><tspan fill="#86efac">"Windows 桌面增强"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#86efac">"多模态 LLM"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#86efac">"全栈"</tspan><tspan fill="#94a3b8">]</tspan></text>
+      <text x="16" y="49" fill="#64748b">{</text>
+      <text x="28" y="68"><tspan fill="#68B5E8">"user"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#F4C15D">"HuiDuw"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="87"><tspan fill="#68B5E8">"school"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#a5f3fc">"家里蹲大学 (Home-Guard Univ.)"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="106"><tspan fill="#68B5E8">"club"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#FF9A9E">"侍奉部 · 旁观系乐子人"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="125"><tspan fill="#68B5E8">"fuel"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#F4C15D">"MAX COFFEE (糖分 100%)"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="144"><tspan fill="#68B5E8">"quest"</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#e2e8f0">"在 Bug 与现实之间寻找「真物」"</tspan><tspan fill="#64748b">,</tspan></text>
+      <text x="28" y="163"><tspan fill="#68B5E8">"focus"</tspan><tspan fill="#94a3b8">: [</tspan><tspan fill="#86efac">"Windows 桌面增强"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#86efac">"多模态 LLM"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#86efac">"全栈"</tspan><tspan fill="#94a3b8">]</tspan></text>
+      <text x="16" y="178" fill="#64748b">}</text>
+      <rect class="cursor" x="30" y="168" width="7" height="12" rx="1" fill="#68B5E8" />
     </g>
   </g>
 
-  <!-- 右栏：轻小说名台词卡片 -->
-  <g transform="translate(524, 16)">
-    <rect x="0" y="0" width="358" height="173" rx="10" fill="#131d33" stroke="#28354f" stroke-width="1.2" />
-    <!-- 雪乃蓝 + 咖啡金 + 团子粉三色代表竖条 -->
-    <rect x="18" y="22" width="4" height="128" rx="2" fill="url(#triBar)" />
+  <g transform="translate(526, 17)">
+    <rect x="0" y="0" width="356" height="186" rx="10" fill="#121c33" fill-opacity="0.88" stroke="#283652" stroke-width="1.2" />
+    <g clip-path="url(#noteClip)">
+      <path class="petal-note" style="animation-delay:0s" fill="#FF9A9E" d="M270,0 C274,3 275,8 270,11 C265,8 266,3 270,0 Z" />
+      <path class="petal-note" style="animation-delay:-3.4s" fill="#FF9A9E" d="M320,0 C324,4 325,9 320,13 C315,9 316,4 320,0 Z" />
+      <path class="petal-note" style="animation-delay:-6.1s" fill="#F4C15D" d="M210,0 C213,3 214,7 210,10 C206,7 207,3 210,0 Z" />
+      <path class="star-twinkle" style="animation-delay:0.2s" fill="#F4C15D" d="M322,26 L324,31 L329,33 L324,35 L322,40 L320,35 L315,33 L320,31 Z" />
+      <path class="star-twinkle" style="animation-delay:1.8s" fill="#68B5E8" d="M294,48 L295.5,51.5 L299,53 L295.5,54.5 L294,58 L292.5,54.5 L289,53 L292.5,51.5 Z" />
+    </g>
 
-    <text x="34" y="34" fill="#68B5E8" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" letter-spacing="1">NOVEL NOTE · 青春哲学</text>
+    <rect class="tri-bar" x="18" y="24" width="4" height="136" rx="2" fill="url(#triBar)" />
 
-    <text x="34" y="68" fill="#f8fafc" font-family="'Yu Gothic','Hiragino Kaku Gothic ProN','Microsoft YaHei',sans-serif" font-size="16.5" font-weight="700">「 僕は、本物が欲しい。 」</text>
-    <text x="34" y="92" fill="#F4C15D" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="14" font-weight="600">「 我想要真物。」</text>
+    <text x="34" y="36" fill="#68B5E8" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" letter-spacing="1">NOVEL NOTE · 青春哲学</text>
 
-    <text x="34" y="120" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="12">比起华而不实的装饰，</text>
-    <text x="34" y="139" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="12">更偏爱能真正解决痛点的工具与代码。</text>
+    <text x="34" y="71" fill="#f8fafc" font-family="'Yu Gothic','Hiragino Kaku Gothic ProN','Microsoft YaHei',sans-serif" font-size="16.5" font-weight="700">「 僕は、本物が欲しい。 」</text>
+    <text x="34" y="96" fill="#F4C15D" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="14" font-weight="600">「 我想要真物。」</text>
 
-    <!-- 右下角角色主题标签 -->
-    <g transform="translate(178, 148)">
-      <rect x="0" y="0" width="164" height="18" rx="9" fill="#0f172a" stroke="#FF9A9E" stroke-opacity="0.45" stroke-width="0.9" />
-      <text x="82" y="12.5" text-anchor="middle" fill="#FF9A9E" font-family="'Cascadia Code','Consolas',monospace" font-size="10">// 俺ガイル · Oregairu Theme</text>
+    <text x="34" y="125" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="12">比起华而不实的装饰，</text>
+    <text x="34" y="144" fill="#cbd5e1" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="12">更偏爱能真正解决痛点的工具与代码。</text>
+
+    <g transform="translate(174, 156)">
+      <rect x="0" y="0" width="166" height="19" rx="9.5" fill="#0b1324" stroke="#FF9A9E" stroke-opacity="0.5" stroke-width="0.9" />
+      <text x="83" y="13" text-anchor="middle" fill="#FF9A9E" font-family="'Cascadia Code','Consolas',monospace" font-size="10">// 俺ガイル · Oregairu Theme</text>
     </g>
   </g>
 </svg>

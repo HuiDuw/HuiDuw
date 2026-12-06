@@ -136,21 +136,13 @@
 ## 🌸 日常轨迹 · GitHub 活跃概览
 
 <div align="center">
-  <a href="https://github.com/HuiDuw">
-    <img height="170" src="https://github-readme-stats.vercel.app/api?username=HuiDuw&show_icons=true&hide_border=false&bg_color=0d1526&title_color=68b5e8&text_color=e2e8f0&icon_color=ff9a9e&border_color=334155&count_private=false" alt="HuiDuw GitHub Stats" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/HuiDuw">
-    <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=HuiDuw&layout=compact&hide_border=false&bg_color=0d1526&title_color=f4c15d&text_color=e2e8f0&border_color=334155" alt="Top Languages" />
-  </a>
+  <img src="./assets/stats-dashboard.svg" alt="HuiDuw GitHub 活动实绩与主力语言分布" width="100%" />
 </div>
 
 <br />
 
 <div align="center">
-  <a href="https://github.com/HuiDuw">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=HuiDuw&bg_color=0d1526&color=e2e8f0&line=68b5e8&point=ff9a9e&area=true&area_color=68b5e8&border_color=334155&title_color=f4c15d&hide_border=false" alt="HuiDuw Activity Graph" width="100%" />
-  </a>
+  <img src="./assets/activity-wave.svg" alt="HuiDuw 近 30 天贡献脉冲波形图" width="100%" />
 </div>
 
 <br />
