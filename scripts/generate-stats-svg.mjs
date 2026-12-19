@@ -136,7 +136,10 @@ async function fetchGitHubStats(login, token) {
   const allDays = (user.contributionsCollection?.contributionCalendar?.weeks || []).flatMap(
     (w) => w.contributionDays || []
   );
-  const last30 = allDays.slice(-30);
+  const last30 = allDays.slice(-30).map((d) => ({
+    date: d.date || '',
+    count: Number(d.contributionCount ?? d.count ?? 0),
+  }));
 
   return {
     login,
@@ -292,8 +295,13 @@ function renderStatsDashboardSvg(stats) {
  * @returns {string} SVG XML 源码
  */
 function renderActivityWaveSvg(stats) {
-  const days = stats.last30 && stats.last30.length > 0 ? stats.last30 : [{ date: '', count: 0 }];
-  const maxCount = Math.max(1, ...days.map((d) => d.count || 0));
+  const rawDays = stats.last30 && stats.last30.length > 0 ? stats.last30 : [{ date: '', count: 0 }];
+  const days = rawDays.map((d) => ({
+    date: d.date || '',
+    count: Number(d.count ?? d.contributionCount ?? 0),
+  }));
+  const realMaxCount = Math.max(0, ...days.map((d) => d.count));
+  const scaleMax = Math.max(1, realMaxCount);
 
   const chartLeft = 48;
   const chartRight = 862;
@@ -306,9 +314,9 @@ function renderActivityWaveSvg(stats) {
     const x = days.length === 1
       ? chartLeft + chartW / 2
       : chartLeft + (idx * chartW) / (days.length - 1);
-    const ratio = (d.count || 0) / maxCount;
+    const ratio = d.count / scaleMax;
     const y = chartBottom - ratio * chartH;
-    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), count: d.count || 0, date: d.date || '' };
+    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), count: d.count, date: d.date };
   });
 
   // 使用 Catmull-Rom 风格二次贝塞尔平滑折线
@@ -321,12 +329,17 @@ function renderActivityWaveSvg(stats) {
   }
   const areaPath = `${linePath} L ${points[points.length - 1].x} ${chartBottom} L ${points[0].x} ${chartBottom} Z`;
 
-  // 水平网格线（0 / 中值 / 峰值）
-  const gridLevels = [
-    { y: chartBottom, label: '0' },
-    { y: Number((chartTop + chartH / 2).toFixed(1)), label: String(Math.ceil(maxCount / 2)) },
-    { y: chartTop, label: String(maxCount) },
-  ];
+  // 水平网格线（realMaxCount <= 1 时去重避免出现两个 "1"）
+  const gridLevels = realMaxCount <= 1
+    ? [
+        { y: chartBottom, label: '0' },
+        { y: chartTop, label: String(scaleMax) },
+      ]
+    : [
+        { y: chartBottom, label: '0' },
+        { y: Number((chartTop + chartH / 2).toFixed(1)), label: String(Math.ceil(realMaxCount / 2)) },
+        { y: chartTop, label: String(realMaxCount) },
+      ];
   const gridEls = gridLevels
     .map(
       (g) => `
@@ -335,15 +348,30 @@ function renderActivityWaveSvg(stats) {
     )
     .join('');
 
-  // 有贡献的峰值点加呼吸光环与数字标记
-  const peakDots = points
-    .filter((p) => p.count > 0)
+  // 有贡献的峰值点加呼吸光环；数值标签按重要度优先并防重叠避让
+  const nonZeroPoints = points.filter((p) => p.count > 0);
+  const labeledPoints = [];
+  const candidatesByPriority = [...nonZeroPoints].sort((a, b) => b.count - a.count || a.x - b.x);
+  const showLabelSet = new Set();
+  for (const cand of candidatesByPriority) {
+    const collides = labeledPoints.some(
+      (other) => Math.abs(cand.x - other.x) < 26 && Math.abs(cand.y - other.y) < 14
+    );
+    if (!collides) {
+      labeledPoints.push(cand);
+      showLabelSet.add(cand);
+    }
+  }
+
+  const peakDots = nonZeroPoints
     .map((p, idx) => {
-      const color = p.count === maxCount ? '#F4C15D' : '#FF9A9E';
+      const color = p.count === realMaxCount ? '#F4C15D' : '#FF9A9E';
+      const labelEl = showLabelSet.has(p)
+        ? `\n      <text x="${p.x}" y="${Math.max(38, p.y - 10)}" text-anchor="middle" fill="${color}" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">${escapeXml(p.count)}</text>`
+        : '';
       return `
       <circle class="peak-ring" style="animation-delay:${(idx * 0.45).toFixed(2)}s" cx="${p.x}" cy="${p.y}" r="8" fill="${color}" fill-opacity="0.22" />
-      <circle cx="${p.x}" cy="${p.y}" r="3.6" fill="${color}" stroke="#0b1324" stroke-width="1.4" />
-      <text x="${p.x}" y="${Math.max(38, p.y - 10)}" text-anchor="middle" fill="${color}" font-family="'Cascadia Code','Consolas',monospace" font-size="10" font-weight="700">${escapeXml(p.count)}</text>`;
+      <circle cx="${p.x}" cy="${p.y}" r="3.6" fill="${color}" stroke="#0b1324" stroke-width="1.4" />${labelEl}`;
     })
     .join('');
 
@@ -393,7 +421,7 @@ function renderActivityWaveSvg(stats) {
   <rect x="1.5" y="1.5" width="897" height="212" rx="14" fill="url(#actBg)" stroke="#334155" stroke-width="1.3" />
 
   <text x="24" y="28" fill="#e2e8f0" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700">🌸 放学后提交脉冲 · 30-Day Contribution Wave</text>
-  <text x="876" y="28" text-anchor="end" fill="#68B5E8" font-family="'Cascadia Code','Microsoft YaHei',sans-serif" font-size="11">近 30 天贡献: ${escapeXml(last30Total)} 次 · 最高单日 ${escapeXml(maxCount)} 次</text>
+  <text x="876" y="28" text-anchor="end" fill="#68B5E8" font-family="'Cascadia Code','Microsoft YaHei',sans-serif" font-size="11">近 30 天贡献: ${escapeXml(last30Total)} 次 · 最高单日 ${escapeXml(realMaxCount)} 次</text>
 
   ${gridEls}
   <path d="${areaPath}" fill="url(#actArea)" />

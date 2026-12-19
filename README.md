@@ -42,6 +42,15 @@
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://github.com/HuiDuw/spoiler-lock">
+        <strong>🛡️ spoiler-lock</strong>
+      </a>
+      <br /><br />
+      <code>SpoilerLock</code> 进度锁死型防剧透动漫伴看与 B 站弹幕防剧透引擎，边追番边把未来剧透严密隔绝在当前进度之外。
+      <br /><br />
+      <code>Python</code> · <code>Chrome Extension</code> · <code>B站弹幕</code> · <code>ONNX / RAG</code> · <code>LLM</code>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://github.com/HuiDuw/antigravity-file-context-menu">
         <strong>🗂️ antigravity-file-context-menu</strong>
       </a>
@@ -50,6 +59,8 @@
       <br /><br />
       <code>JavaScript</code> · <code>Electron</code> · <code>零依赖 ASAR 补丁</code> · <code>全系编辑器跳行</code> · <code>一键 reapply</code>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/HuiDuw/mllm-lab">
         <strong>🧠 mllm-lab</strong>
@@ -59,25 +70,14 @@
       <br /><br />
       <code>Python</code> · <code>PyTorch</code> · <code>Transformers</code> · <code>CUDA Benchmark</code>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/HuiDuw/SmartMedPro">
-        <strong>🏥 SmartMedPro</strong>
+      <a href="https://github.com/HuiDuw/HuiDuw">
+        <strong>☕ HuiDuw</strong>
       </a>
       <br /><br />
-      集成智能技术的智慧医疗管理系统，涵盖患者管理、在线预约与电子病历、医生工作站、药品库存及 AI 辅助决策分析。
+      正在浏览的《春物》侍奉部午后主题 GitHub Profile，全套仓库自托管动漫动效 SVG 组件与每日 GitHub Actions 自动刷新统计看板。
       <br /><br />
-      <code>智慧医疗</code> · <code>全栈工程</code> · <code>AI 决策辅助</code>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/HuiDuw/wxShopping">
-        <strong>🛍️ wxShopping</strong>
-      </a>
-      <br /><br />
-      基于 SpringBoot 后端与微信小程序端构建的完整电商商城项目，覆盖商品浏览、购物车与交易流程。
-      <br /><br />
-      <code>Spring Boot</code> · <code>微信小程序</code> · <code>电商系统</code>
+      <code>SVG Animation</code> · <code>Node.js</code> · <code>GitHub Actions</code> · <code>Oregairu Theme</code>
     </td>
   </tr>
 </table>
